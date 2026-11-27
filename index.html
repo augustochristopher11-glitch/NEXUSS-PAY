@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS PAY - Card Tester</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💳</text></svg>">
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login">
+  <div class="login-box">
+    <div class="logo-box">
+      <div class="logo-n">N</div>
+      <h1>NEXUS <span>PAY</span></h1>
+    </div>
+    <p class="subtitle">Acesso Restrito ao Administrador</p>
+    <input type="email" id="email" placeholder="Email" value="augustochristopher11@gmail.com">
+    <input type="password" id="senha" placeholder="Senha">
+    <button onclick="entrar()">ENTRAR</button>
+    <p id="msg" class="msg"></p>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <header>
+    <div class="header-brand">
+      <div class="logo-n small">N</div>
+      <div>
+        <h2>NEXUS <span>PAY</span></h2>
+        <small id="userEmail"></small>
+      </div>
+    </div>
+    <button class="logout" onclick="sair()">SAIR</button>
+  </header>
+
+  <!-- FORM -->
+  <div class="panel">
+    <h3>💳 TESTAR CARTÃO</h3>
+    <div class="grid">
+      <input id="num" placeholder="Número do cartão" maxlength="19">
+      <input id="mes" placeholder="MM" maxlength="2">
+      <input id="ano" placeholder="AA" maxlength="4">
+      <input id="cvv" placeholder="CVV" maxlength="4">
+    </div>
+    <div class="actions">
+      <button class="btn-red" onclick="testarUm()">🚀 TESTAR AGORA</button>
+      <button class="btn-gray" onclick="limpar()">LIMPAR</button>
+    </div>
+  </div>
+
+  <!-- MASSA -->
+  <div class="panel">
+    <h3>📦 TESTAR EM MASSA</h3>
+    <p class="hint">Cole um cartão por linha: <code>número|MM|AA|CVV</code></p>
+    <textarea id="massa" placeholder="4111111111111111|12|28|123&#10;5500005555555559|08|27|456&#10;378282246310005|03|26|789"></textarea>
+    <div class="actions">
+      <button class="btn-red" onclick="testarMassa()">⚡ TESTAR TODOS</button>
+      <button class="btn-gray" onclick="document.getElementById('massa').value=''">LIMPAR</button>
+    </div>
+  </div>
+
+  <!-- STATUS -->
+  <div class="status" id="status"></div>
+
+  <!-- COLUNAS -->
+  <div class="columns">
+    <div class="col col-3d">
+      <h3>🟡 3D SECURE <span class="badge" id="c3d">0</span></h3>
+      <div id="list3d"></div>
+    </div>
+    <div class="col col-ap">
+      <h3>✅ APROVADO <span class="badge" id="cap">0</span></h3>
+      <div id="listAp"></div>
+    </div>
+    <div class="col col-re">
+      <h3>❌ REJEITADO <span class="badge" id="cre">0</span></h3>
+      <div id="listRe"></div>
+    </div>
+  </div>
+
+  <!-- AÇÕES FINAIS -->
+  <div class="panel actions-final">
+    <button class="btn-blue" onclick="exportar('csv')">📥 EXPORTAR CSV</button>
+    <button class="btn-blue" onclick="exportar('txt')">📄 EXPORTAR TXT</button>
+    <button class="btn-gray" onclick="limparTudo()">🗑️ LIMPAR TUDO</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
